@@ -407,7 +407,7 @@ BUTTON UTAMA
 
 /*====================================================
 AVATAR
-====================================================*/
+===================================================*/
 
 .avatar{
 
@@ -454,7 +454,7 @@ AVATAR
 
 /*====================================================
 DETAIL AVATAR
-====================================================*/
+===================================================*/
 
 .detail-avatar{
 
@@ -502,7 +502,7 @@ DETAIL AVATAR
 
 /*====================================================
 DETAIL CARD
-====================================================*/
+===================================================*/
 
 #detailContent table{
 
@@ -568,6 +568,7 @@ DETAIL BUTTON CHAT & TELPON
     font-weight:600;
 
     padding:10px;
+
 }
 
 .form-control,
@@ -742,4 +743,99 @@ body{
 .bottom-nav a {
     flex: 1;
     text-align: center;
+}
+
+
+/* ===================== TAMBAHAN: STYLING JEMAAT-CARD MODERN ===================== */
+
+:root{
+  --card-bg-start: #ffffff;
+  --card-bg-end: #f7fbff;
+  --primary: #0d47a1;
+  --muted: #6b7280;
+  --accent: #10b981;
+  --card-border: rgba(13,71,161,0.06);
+  --card-shadow: 0 8px 24px rgba(13,71,161,0.08);
+}
+
+.jemaat-card{
+  background: linear-gradient(180deg, var(--card-bg-start), var(--card-bg-end));
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border);
+  transition: transform .22s ease, box-shadow .22s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.jemaat-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(13,71,161,0.12);
+}
+
+/* Avatar */
+.jemaat-card .avatar,
+.jemaat-card .avatar-default{
+  width:56px;
+  height:56px;
+  flex-shrink:0;
+  border-radius:50%;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg,#eef7ff,#ffffff);
+  border: 2px solid rgba(0,0,0,0.04);
+}
+
+.jemaat-card .avatar{
+  object-fit:cover;
+  display:block;
+}
+
+/* Nama dan metadata */
+.jemaat-card .ms-3{
+  flex:1;
+  min-width:0;
+}
+
+.nama{
+  font-size:16px;
+  font-weight:700;
+  color:var(--primary);
+  margin-bottom:4px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.bergabung-sejak{
+  margin-top:2px;
+  font-size:13px;
+  color:var(--muted);
+  font-weight:500;
+}
+
+/* Chevron / icon kanan */
+.jemaat-card i.fa-chevron-right{
+  color:#cbd5e1;
+  font-size:18px;
+  margin-left:12px;
+}
+
+/* Optional: highlight kecil untuk baru masuk (jika ingin gunakan) */
+.jemaat-card.new{
+  border-left:4px solid var(--accent);
+}
+
+/* Responsive tweak */
+@media (max-width:576px){
+  .jemaat-card{ padding:12px; gap:10px; }
+  .jemaat-card .avatar, .jemaat-card .avatar-default{ width:48px; height:48px; }
+  .nama{ font-size:15px; }
+  .bergabung-sejak{ font-size:12px; }
 }
